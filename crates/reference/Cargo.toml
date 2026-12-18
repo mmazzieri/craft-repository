@@ -1,0 +1,20 @@
+[package]
+name = "craft-repository-reference"
+description = "In-memory server that defines the behaviour of the craft-repository protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+craft-repository-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+craft-repository-conformance.workspace = true
+
+[lints]
+workspace = true
