@@ -28,4 +28,17 @@ craft-repository-conformance = { path = "crates/conformance" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 base64 = "0.22"
-sha2 = "0.10"
+sha2 = "0.11"
+craft-repository-client = { path = "crates/client" }
+argon2 = { version = "0.6", default-features = false, features = ["alloc"] }
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+hkdf = "0.13"
+hmac = "0.13"
+zeroize = "1"
+getrandom = "0.4"
+
+# Argon2 is slow without optimisation; tests derive keys.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

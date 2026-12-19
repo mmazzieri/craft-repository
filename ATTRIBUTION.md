@@ -16,4 +16,9 @@ in `deny.toml`. Direct dependencies:
 |---|---|---|
 | serde, serde_json | 1 | MIT OR Apache-2.0 |
 | base64 | 0.22 | MIT OR Apache-2.0 |
-| sha2 | 0.10 | MIT OR Apache-2.0 |
+| sha2 | 0.11 | MIT OR Apache-2.0 |
+| argon2 | 0.6 | MIT OR Apache-2.0 |
+| chacha20poly1305 | 0.11 | Apache-2.0 OR MIT |
+| hkdf, hmac | 0.13 | MIT OR Apache-2.0 |
+| zeroize | 1 | Apache-2.0 OR MIT |
+| getrandom | 0.4 | MIT OR Apache-2.0 |

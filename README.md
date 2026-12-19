@@ -8,10 +8,11 @@ Anyone can run their own server, or use a hosted one: every server speaks the sa
 conformance suite, so moving from one to another is a matter of changing an address.
 
 - [docs/protocol.md](docs/protocol.md): the protocol, version 1.
+- [docs/encryption.md](docs/encryption.md): keys, slots and sealing of records.
 - [docs/plan.md](docs/plan.md) (Italian): decisions and steps.
 
-Status: the protocol and its conformance suite, checked against an in-memory reference server. The PostgreSQL and
-SQLite servers and the client library come next.
+Status: the protocol and its conformance suite, checked against an in-memory reference server; the client library
+with keys, slots, sealing and a session. The sync queue and the PostgreSQL and SQLite servers come next.
 
 ## Building
 
