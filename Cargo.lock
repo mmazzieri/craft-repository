@@ -157,6 +157,15 @@ version = "0.1.0"
 dependencies = [
  "craft-repository-conformance",
  "craft-repository-protocol",
+ "craft-repository-service",
+ "serde_json",
+]
+
+[[package]]
+name = "craft-repository-service"
+version = "0.1.0"
+dependencies = [
+ "craft-repository-protocol",
  "serde",
  "serde_json",
 ]

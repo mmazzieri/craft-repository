@@ -22,6 +22,7 @@ pub mod code {
     pub const HISTORY_GONE: &str = "history_gone";
     pub const TOO_LARGE: &str = "too_large";
     pub const RATE_LIMITED: &str = "rate_limited";
+    pub const UNAVAILABLE: &str = "unavailable";
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
