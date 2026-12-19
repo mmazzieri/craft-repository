@@ -22,3 +22,7 @@ in `deny.toml`. Direct dependencies:
 | hkdf, hmac | 0.13 | MIT OR Apache-2.0 |
 | zeroize | 1 | Apache-2.0 OR MIT |
 | getrandom | 0.4 | MIT OR Apache-2.0 |
+| rusqlite | 0.44 | MIT (bundles SQLite, in the public domain) |
+| postgres | 0.19 | MIT OR Apache-2.0 |
+| tiny_http | 0.12 | MIT OR Apache-2.0 |
+| ureq (tests only) | 3 | MIT OR Apache-2.0 |

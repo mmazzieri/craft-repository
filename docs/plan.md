@@ -35,7 +35,8 @@ gli stessi test di conformità, quindi sono intercambiabili.
    dimensioni arrotondate, sessione sul server (PR #2); coda di uscita, giro di sincronizzazione e record di stato
    sigillato dai dispositivi, che scopre un server che restituisce versioni vecchie o tace record ([sync.md](sync.md),
    PR #3).
-3. Server HTTP in Rust su PostgreSQL e su SQLite, che passa la suite attraverso la rete.
+3. Server HTTP in Rust su PostgreSQL e su SQLite, che passa la suite attraverso la rete ([server.md](server.md)). Le
+   regole del protocollo stanno in un solo crate, `service`, usato anche dal server di riferimento.
 4. CashCraft sul server: coda di uscita nel database, un movimento con le sue righe come un record, conflitti da
    rivedere; poi le app per telefono.
 5. BalanceCraft, DiaryCraft, MusicCraft, una alla volta.

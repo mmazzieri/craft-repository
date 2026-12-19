@@ -1,0 +1,25 @@
+[package]
+name = "craft-repository-server"
+description = "Server of the craft-repository protocol over HTTP, on SQLite or PostgreSQL"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+craft-repository-protocol.workspace = true
+craft-repository-service.workspace = true
+getrandom.workspace = true
+postgres = "0.19"
+rusqlite = { version = "0.44", features = ["bundled"] }
+tiny_http = "0.12"
+
+[dev-dependencies]
+craft-repository-conformance.workspace = true
+serde_json.workspace = true
+ureq = { version = "3", default-features = false }
+
+[lints]
+workspace = true
