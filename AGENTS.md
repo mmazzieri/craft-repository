@@ -65,9 +65,10 @@ craft-repository is the encrypted sync server, its protocol and the conformance 
 
 - Plan and decisions: [docs/plan.md](docs/plan.md) (Italian). The protocol is [docs/protocol.md](docs/protocol.md); it is normative, and a change to it raises the protocol version or adds an optional feature named in `/v1/info`.
 - **The server never reads a user's data.** Records, key slots and blobs are encrypted on the device before they are sent; the server stores bytes. No code here may assume anything about their content.
-- Layout: `crates/protocol` (wire types, ids, limits, the `Endpoint` trait; no I/O, must build for wasm32), `crates/reference` (an in-memory server that defines the behaviour; used by the tests), `crates/conformance` (the suite every server must pass, run through `Endpoint`), `xtask/`.
+- Layout: `crates/protocol` (wire types, ids, limits, the `Endpoint` trait; no I/O, must build for wasm32), `crates/reference` (an in-memory server that defines the behaviour; used by the tests), `crates/conformance` (the suite every server must pass, run through `Endpoint`), `crates/client` (keys, slots, sealing of records, a session over `Endpoint`: [docs/encryption.md](docs/encryption.md)), `xtask/`.
 - Every server, the reference one included, passes `craft_repository_conformance::run`. A behaviour the suite does not cover is not part of the protocol.
 - Request bodies, paths and queries are hostile input: capped sizes and errors, never a panic. A crash fix adds its input to the sweep in `crates/reference/tests/it`.
+- What the client sends is sealed; a change to the sealing, the slots or the padding keeps old data readable (a new format byte, never a new meaning of an old one) and adds its case to the tampering tests in `crates/client/tests/it`.
 - Checks: `cargo xtask ci` (fmt, clippy with `-D warnings`, tests), `cargo deny check licenses bans sources`.
 - `unsafe` is forbidden everywhere. `unwrap`, `expect` and `panic` are denied outside tests.
 - Departure from rule 9: the protocol lives here and not in storytold/craft-libs while it takes shape; moving it there later is a PR of its own.

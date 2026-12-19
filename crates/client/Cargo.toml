@@ -1,0 +1,27 @@
+[package]
+name = "craft-repository-client"
+description = "Client of the craft-repository protocol: keys, encryption of records, sessions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+craft-repository-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+argon2.workspace = true
+chacha20poly1305.workspace = true
+hkdf.workspace = true
+hmac.workspace = true
+zeroize.workspace = true
+getrandom.workspace = true
+
+[dev-dependencies]
+craft-repository-reference.workspace = true
+
+[lints]
+workspace = true
