@@ -1,5 +1,5 @@
-//! Client of the craft-repository protocol: the keys only the user holds, the encryption of records, and a session
-//! that speaks to a server through an `Endpoint`. See `docs/encryption.md`.
+//! Client of the craft-repository protocol: the keys only the user holds, the encryption of records, a session that
+//! speaks to a server through an `Endpoint`, and the sync round. See `docs/encryption.md` and `docs/sync.md`.
 //!
 //! What leaves this crate for the server is always encrypted: key slots wrapped with the passphrase or the recovery
 //! key, space keys wrapped with the account key, records sealed with the space key.
@@ -9,11 +9,13 @@ mod crypto;
 mod recovery;
 mod session;
 mod slots;
+mod sync;
 
 pub use crypto::{SpaceKeys, open_record, seal_record, sealed_len};
 pub use recovery::RecoveryKey;
 pub use session::{Change, Session, Space};
 pub use slots::{AccountKey, KdfParams, KeyRing};
+pub use sync::{Replica, Report, Resolution, SyncState, sync};
 
 use std::fmt;
 

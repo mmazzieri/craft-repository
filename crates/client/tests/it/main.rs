@@ -5,18 +5,24 @@ use craft_repository_client::{Error, KdfParams, KeyRing, RecoveryKey, Session, S
 use craft_repository_protocol::{Changes, Endpoint, Request, Response, encode};
 use craft_repository_reference::Reference;
 
+mod sync;
+
 type Hook = Box<dyn FnMut(&Request, &mut Response)>;
 
 /// One server shared by several devices, with a hook that lets a test play a dishonest server.
 #[derive(Clone)]
-struct Server {
+pub(crate) struct Server {
     inner: Rc<RefCell<Reference>>,
     hook: Rc<RefCell<Option<Hook>>>,
 }
 
 impl Server {
     fn new() -> (Self, String) {
-        let mut reference = Reference::default();
+        Self::with_limits(craft_repository_protocol::Limits::default())
+    }
+
+    fn with_limits(limits: craft_repository_protocol::Limits) -> (Self, String) {
+        let mut reference = Reference::new(limits);
         let token = reference.add_account();
         (Self { inner: Rc::new(RefCell::new(reference)), hook: Rc::new(RefCell::new(None)) }, token)
     }
@@ -36,7 +42,7 @@ impl Endpoint for Server {
     }
 }
 
-const CHEAP: KdfParams = KdfParams::LEAST;
+pub(crate) const CHEAP: KdfParams = KdfParams::LEAST;
 
 #[test]
 fn a_second_device_reads_what_the_first_wrote_with_the_passphrase_alone() {

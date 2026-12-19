@@ -57,10 +57,8 @@ do not matter, and O is read as 0, I and L as 1.
 - A server, its operator or whoever takes its database sees what [protocol.md](protocol.md) lists: accounts, spaces,
   how many records and when they change, their size classes. Not the content, the names or the ids of the apps' own
   elements.
-- Changed, swapped or replayed values from another place are refused. A server can still give an **older** version of
-  a record it once held, or leave a record out: the client keeps the last sequence it read and refuses one that goes
-  back, but does not yet check the state as a whole. A record of the state, sealed by the devices, comes with the sync
-  queue.
+- Changed, swapped or replayed values from another place are refused. An older version of a record, or a record left
+  out, is caught by the state record of the sync round ([sync.md](sync.md)), with the limit said there.
 - Without the passphrase and the recovery key, and without a device that is still open, the data cannot be opened by
   anyone.
 - Keys open on a device are as safe as that device. The apps keep the account key in the system's keychain.
