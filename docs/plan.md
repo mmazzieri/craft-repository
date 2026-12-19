@@ -32,8 +32,9 @@ gli stessi test di conformità, quindi sono intercambiabili.
    (fatto, PR #1).
 2. Libreria client ([encryption.md](encryption.md)): chiavi, slot, cifratura dei record con XChaCha20-Poly1305 e
    dati associati (spazio e id: la versione la assegna il server dopo la cifratura, quindi non può farne parte),
-   dimensioni arrotondate, sessione sul server (PR #2); poi coda di uscita, sincronizzazione e un record dello stato
-   sigillato dai dispositivi, che scopre un server che restituisce versioni vecchie o tace record.
+   dimensioni arrotondate, sessione sul server (PR #2); coda di uscita, giro di sincronizzazione e record di stato
+   sigillato dai dispositivi, che scopre un server che restituisce versioni vecchie o tace record ([sync.md](sync.md),
+   PR #3).
 3. Server HTTP in Rust su PostgreSQL e su SQLite, che passa la suite attraverso la rete.
 4. CashCraft sul server: coda di uscita nel database, un movimento con le sue righe come un record, conflitti da
    rivedere; poi le app per telefono.

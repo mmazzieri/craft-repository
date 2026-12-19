@@ -9,10 +9,11 @@ conformance suite, so moving from one to another is a matter of changing an addr
 
 - [docs/protocol.md](docs/protocol.md): the protocol, version 1.
 - [docs/encryption.md](docs/encryption.md): keys, slots and sealing of records.
+- [docs/sync.md](docs/sync.md): the sync round and the state record.
 - [docs/plan.md](docs/plan.md) (Italian): decisions and steps.
 
 Status: the protocol and its conformance suite, checked against an in-memory reference server; the client library
-with keys, slots, sealing and a session. The sync queue and the PostgreSQL and SQLite servers come next.
+with keys, slots, sealing, a session and the sync round. The PostgreSQL and SQLite servers come next.
 
 ## Building
 
