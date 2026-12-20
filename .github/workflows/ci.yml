@@ -12,6 +12,23 @@ jobs:
   # Linux only while the repository is private: Actions minutes of private repositories are paid.
   check:
     runs-on: ubuntu-latest
+    # The server tests run on PostgreSQL too when CRAFT_REPOSITORY_TEST_POSTGRES names a database.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: craft
+          POSTGRES_PASSWORD: craft
+          POSTGRES_DB: craft
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U craft"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      CRAFT_REPOSITORY_TEST_POSTGRES: postgresql://craft:craft@127.0.0.1:5432/craft
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
