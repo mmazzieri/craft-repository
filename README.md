@@ -10,10 +10,11 @@ conformance suite, so moving from one to another is a matter of changing an addr
 - [docs/protocol.md](docs/protocol.md): the protocol, version 1.
 - [docs/encryption.md](docs/encryption.md): keys, slots and sealing of records.
 - [docs/sync.md](docs/sync.md): the sync round and the state record.
+- [docs/server.md](docs/server.md): running the server on SQLite or PostgreSQL.
 - [docs/plan.md](docs/plan.md) (Italian): decisions and steps.
 
-Status: the protocol and its conformance suite, checked against an in-memory reference server; the client library
-with keys, slots, sealing, a session and the sync round. The PostgreSQL and SQLite servers come next.
+Status: the protocol and its conformance suite; the client library with keys, slots, sealing, a session and the sync
+round; the server, on SQLite or PostgreSQL, which passes the suite over HTTP. The apps come next, CashCraft first.
 
 ## Building
 

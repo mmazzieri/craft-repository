@@ -47,6 +47,7 @@ An error is a status and a body `{"error": "<code>", "message": "<text for peopl
 | 410 | `history_gone` | changes asked from before the horizon; the body has `horizon` |
 | 413 | `too_large` | over a limit of `/v1/info` |
 | 429 | `rate_limited` | the server wants the client to slow down |
+| 503 | `unavailable` | the server cannot answer now (its database is down, say); the client tries again later |
 
 A server never answers with a status of 500 because of what a request contained.
 

@@ -25,6 +25,7 @@ todo = "warn"
 craft-repository-protocol = { path = "crates/protocol" }
 craft-repository-reference = { path = "crates/reference" }
 craft-repository-conformance = { path = "crates/conformance" }
+craft-repository-service = { path = "crates/service" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 base64 = "0.22"
